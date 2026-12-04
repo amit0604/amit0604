@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/banner.jpg" width="100%" alt="AMS / Technology: DevOps · Network Engineering · AI Architecture. Make it work."/>
-</p>
-
 <h1 align="center">Hi, I'm Amit Meir Shoval 👋</h1>
 
 <p align="center">
@@ -19,6 +15,12 @@
 
 ---
 
+<p align="center">
+  <img src="assets/banner.jpg" width="100%" alt="AMS / Technology: DevOps · Network Engineering · AI Architecture. Make it work."/>
+</p>
+
+---
+
 ## 🧭 About me
 
 I design, deploy and run **secure, air-gapped critical systems**, covering networking, servers, virtualization and containers. As a team lead I still do the hands-on work, from design through deployment and operations. Outside of work I build the software I wish existed: AI tooling that runs fully offline and self-hosted apps that keep your data private.
@@ -26,7 +28,7 @@ I design, deploy and run **secure, air-gapped critical systems**, covering netwo
 - 🛡️ **Day job:** leading an IT Infrastructure & DevOps team for air-gapped critical systems
 - 🤖 **Focus:** on-prem AI infrastructure, with local LLMs, RAG and MCP running with no internet connection
 - 🛰️ **Building:** AI-assisted platforms for network monitoring, closed networks, task management and more
-- 📺 **Hobbies:** BJJ brown belt🥋, Surfing🏄‍♂️, Painting🎨 and traveling🧳
+- 📺 **Hobbies:** I am a BJJ brown belt🥋 who likes to surf🏄‍♂️, Paint🎨 and travel🧳
 - 🙏 **Believes in:** Always learn, progress and order. Security by design, privacy by default, and boring infrastructure that's easy to run
 
 ## 💼 Experience
@@ -57,15 +59,10 @@ A Docker-deployed platform that collects SNMP, syslog, flow and packet-capture d
 
 `Python` `TypeScript` `React` `PostgreSQL` `pgvector` `Docker` `Traefik` `SNMP` `Syslog` `LLM / RAG` `MCP`
 
-<p align="center"><img src="https://raw.githubusercontent.com/amit0604/monicomm/HEAD/docs/screenshots/dashboard.png" width="85%" alt="Monicomm dashboard"/></p>
-
 ### 💸 [Expenser](https://github.com/amit0604/Expenser): personal-finance cockpit
 A private finance dashboard for a shared household that answers *"Where do I stand?"* and *"What should I do next?"* Accounts are private by default, every import (manual, CSV/TSV or bank sync) goes through the same pipeline, and money is stored as integer minor units, never floats. It runs on a home server behind a Cloudflare Tunnel.
 
 `Rust` `Axum` `Tokio` `SQLx` `PostgreSQL` `React` `TypeScript` `Vite` `TanStack` `Tailwind` `Docker` `Cloudflare Tunnel`
-
-### 📷 [Photography Portfolio](https://github.com/amit0604/Photography_Portfolio)
-A responsive multi-page website where a photographer can show their work, with galleries for each destination (Egypt, London, Romania, Thailand, the Dead Sea).
 
 `HTML` `CSS` `JavaScript`
 
