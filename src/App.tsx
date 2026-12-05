@@ -3,8 +3,8 @@ import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
+import { PersonalCanvas } from './components/PersonalCanvas'
 import { Practice } from './components/Practice'
-import { Process } from './components/Process'
 import { SmoothScroll } from './components/SmoothScroll'
 import { Work } from './components/Work'
 import { ThemeProvider } from './hooks/ThemeProvider'
@@ -23,7 +23,7 @@ function Site() {
         <Hero />
         <Work />
         <About />
-        <Process />
+        <PersonalCanvas />
         <Practice />
         <Contact />
       </main>

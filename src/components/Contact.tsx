@@ -23,6 +23,7 @@ export function Contact() {
           <p className="contact-eyebrow">AMS / Technology</p>
           <h3>{profile.name}</h3>
           <p className="contact-role">{profile.role}</p>
+          <p className="contact-availability">{profile.availability}</p>
           <p className="contact-note">
             Always happy to talk infrastructure, air gaps, and self-hosted AI.
           </p>

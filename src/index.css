@@ -480,7 +480,15 @@ a {
 .work-card p {
   margin: 0;
   color: var(--muted);
-  flex: 1;
+}
+
+.work-card p + p {
+  margin-top: 0.45rem;
+}
+
+.work-card p strong {
+  color: var(--text);
+  font-weight: 550;
 }
 
 .work-card-cta {
@@ -659,6 +667,140 @@ a {
   font-size: 0.975rem;
 }
 
+/* Personal Business Model Canvas — tight 3×3 puzzle, no empty spans */
+.canvas-lede {
+  margin: 0 0 1.5rem;
+  max-width: 40rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.bmc {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.bmc-cell {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  padding: 0.9rem 0.95rem 1rem;
+  min-width: 0;
+  min-height: 100%;
+}
+
+.bmc-cell h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--beige);
+}
+
+.bmc-cell ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+  flex: 1;
+  align-content: start;
+}
+
+.bmc-cell li {
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.38;
+  padding-left: 0.65rem;
+  position: relative;
+}
+
+.bmc-cell li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--beige) 70%, var(--muted));
+}
+
+.bmc-value {
+  background: color-mix(in oklab, var(--beige) 7%, var(--bg));
+}
+
+.bmc-value li {
+  color: var(--text);
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .bmc {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bmc-value {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 900px) {
+  .bmc {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+  }
+
+  .bmc-partners {
+    grid-area: 1 / 1;
+  }
+
+  .bmc-activities {
+    grid-area: 1 / 2;
+  }
+
+  .bmc-value {
+    grid-area: 1 / 3;
+  }
+
+  .bmc-resources {
+    grid-area: 2 / 1;
+  }
+
+  .bmc-relationships {
+    grid-area: 2 / 2;
+  }
+
+  .bmc-channels {
+    grid-area: 2 / 3;
+  }
+
+  .bmc-segments {
+    grid-area: 3 / 1;
+  }
+
+  .bmc-costs {
+    grid-area: 3 / 2;
+  }
+
+  .bmc-revenue {
+    grid-area: 3 / 3;
+  }
+}
+
+@media (max-width: 639px) {
+  .bmc-value {
+    order: -1;
+  }
+}
+
 /* Practice — client-centered canvas + solution flow + T-shape */
 .practice-lede {
   margin: 0 0 1.35rem;
@@ -815,7 +957,7 @@ a {
 
 .t-shape {
   display: grid;
-  gap: 0.85rem;
+  gap: 0;
   justify-items: center;
 }
 
@@ -865,19 +1007,57 @@ a {
   transform: translateY(-1px);
 }
 
+.t-joint {
+  width: 2px;
+  height: 1.35rem;
+  background: color-mix(in oklab, var(--beige) 55%, var(--line));
+}
+
 .t-stem {
-  width: min(100%, 280px);
-  padding: 1rem 1.05rem 1.15rem;
+  width: min(100%, 420px);
+  padding: 1.15rem 1.15rem 1.25rem;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: color-mix(in oklab, var(--beige) 8%, var(--bg));
-  text-align: center;
+  text-align: left;
 }
 
-.t-stem p {
-  margin: 0;
+.t-stem-title {
+  margin: 0 0 0.85rem;
   color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.t-depth-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.t-depth-list li {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.t-depth-list li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.t-depth-list strong {
+  display: block;
+  margin-bottom: 0.25rem;
   font-size: 0.95rem;
+  letter-spacing: -0.015em;
+}
+
+.t-depth-list span {
+  color: var(--muted);
+  font-size: 0.9rem;
   line-height: 1.45;
 }
 
@@ -955,10 +1135,9 @@ a {
   }
 }
 
-/* Methodology — Fireship-style overlapping stack, with more spacing */
+/* Workflow cards — spread apart, keep hover lift + sibling shift */
 .method-rail {
-  --stack-overlap: 4.75rem;
-  --stack-shift: 5.5rem;
+  --stack-shift: 1.1rem;
   width: min(1120px, calc(100% - (var(--pad) * 2)));
   margin: 0.85rem auto 0;
   overflow-x: auto;
@@ -979,22 +1158,20 @@ a {
 
 .method-stack {
   margin: 0;
-  padding: 0 0.35rem;
+  padding: 0;
   list-style: none;
   display: flex;
   align-items: stretch;
-  width: max-content;
+  gap: 0.85rem;
+  width: 100%;
 }
 
 .method-card {
   list-style: none;
   position: relative;
-  flex: 0 0 min(78vw, 280px);
+  flex: 1 1 0;
+  min-width: 0;
   transition: transform 0.28s var(--ease);
-}
-
-.method-card:not(:first-child) {
-  margin-left: calc(var(--stack-overlap) * -1);
 }
 
 .method-card:hover,
@@ -1121,13 +1298,13 @@ html[data-theme='light'] .method-media {
 }
 
 @media (max-width: 720px) {
-  .method-rail {
-    --stack-overlap: 3.25rem;
-    --stack-shift: 4rem;
+  .method-stack {
+    gap: 0.75rem;
+    width: max-content;
   }
 
   .method-card {
-    flex-basis: min(82vw, 260px);
+    flex: 0 0 min(78vw, 240px);
   }
 }
 
@@ -1138,10 +1315,6 @@ html[data-theme='light'] .method-media {
   .method-card:hover ~ .method-card,
   .method-card:focus-within ~ .method-card {
     transform: none;
-  }
-
-  .method-card:not(:first-child) {
-    margin-left: 0.85rem;
   }
 }
 
@@ -1190,9 +1363,15 @@ html[data-theme='light'] .method-media {
 }
 
 .contact-role,
-.contact-note {
+.contact-note,
+.contact-availability {
   margin: 0.45rem 0 0;
   color: var(--muted);
+}
+
+.contact-availability {
+  color: var(--beige);
+  font-size: 0.92rem;
 }
 
 .contact-links {

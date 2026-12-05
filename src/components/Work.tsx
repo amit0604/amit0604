@@ -111,7 +111,12 @@ export function Work() {
                   </span>
                   <h3>{project.name}</h3>
                 </div>
-                <p>{project.summary}</p>
+                <p>
+                  <strong>Problem.</strong> {project.problem}
+                </p>
+                <p>
+                  <strong>Outcome.</strong> {project.outcome}
+                </p>
                 <div className="tags">
                   {project.stack.slice(0, 6).map((tech) => (
                     <span key={`${tech}-${index}`}>{tech}</span>

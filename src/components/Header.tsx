@@ -11,7 +11,7 @@ type Props = {
 const links = [
   { href: '#work', label: 'Work' },
   { href: '#about', label: 'About' },
-  { href: '#process', label: 'Methodology' },
+  { href: '#canvas', label: 'Personal canvas' },
   { href: '#practice', label: 'Practice' },
   { href: '#contact', label: 'Contact' },
 ]

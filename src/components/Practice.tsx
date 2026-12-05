@@ -1,83 +1,81 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { practice } from '../data/content'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 
 export function Practice() {
   const ref = useRef<HTMLElement>(null)
-  const flowRef = useRef<HTMLOListElement>(null)
   useScrollReveal(ref, '.reveal')
 
-  useEffect(() => {
-    const root = ref.current
-    const flow = flowRef.current
-    if (!root || !flow) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      flow.classList.add('is-active')
-      return
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) flow.classList.add('is-active')
-      },
-      { threshold: 0.35 },
-    )
-
-    observer.observe(flow)
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <section className="section shell practice" id="practice" ref={ref} aria-labelledby="practice-title">
-      <h2 className="kicker reveal" id="practice-title">
-        {practice.title}
-      </h2>
+    <section className="section practice" id="practice" ref={ref} aria-labelledby="practice-title">
+      <div className="shell">
+        <h2 className="kicker reveal" id="practice-title">
+          {practice.title}
+        </h2>
+        <p className="practice-lede reveal">{practice.lede}</p>
 
-      <p className="practice-lede reveal">{practice.lede}</p>
-
-      <div className="practice-analyze reveal" role="note">
-        <span className="practice-analyze-label">Analyze</span>
-        <p>{practice.analyze}</p>
+        <div className="practice-analyze reveal" role="note">
+          <span className="practice-analyze-label">Analyze</span>
+          <p>{practice.analyze}</p>
+        </div>
       </div>
 
-      <ol className="solution-flow" ref={flowRef} aria-label="Solution workflow">
-        {practice.workflow.map((step, index) => (
-          <li
-            key={step.num}
-            className="solution-step"
-            style={{ ['--step-i' as string]: String(index) }}
-          >
-            <div className="solution-step-index">{step.num}</div>
-            <h3>{step.title}</h3>
-            <p>{step.body}</p>
-            {index < practice.workflow.length - 1 ? (
-              <span className="solution-connector" aria-hidden="true" />
-            ) : null}
-          </li>
-        ))}
-      </ol>
+      <div className="method-rail reveal">
+        <ol className="method-stack" aria-label="Solution workflow">
+          {practice.workflow.map((step, index) => (
+            <li key={step.num} className="method-card" style={{ zIndex: index + 1 }}>
+              <article className="method-media">
+                <span className="method-num" aria-hidden="true">
+                  {step.num}
+                </span>
+                <p className="method-copy">{step.body}</p>
+                <span className="method-tag">
+                  <span>{step.title}</span>
+                </span>
+                <i className="curve curve-a" aria-hidden="true" />
+                <i className="curve curve-b" aria-hidden="true" />
+                <i className="curve curve-c" aria-hidden="true" />
+                <i className="curve curve-d" aria-hidden="true" />
+              </article>
+            </li>
+          ))}
+        </ol>
+      </div>
 
-      <div className="t-canvas reveal" aria-label="T-shaped professional profile">
-        <div className="t-canvas-head">
-          <h3>T-shaped professional</h3>
-          <p>
-            Broad IT fluency across infrastructure, networking, security, software, and AI — with deep
-            ownership where closed networks and air-gapped systems live.
-          </p>
-        </div>
-
-        <div className="t-shape" aria-hidden="false">
-          <div className="t-bar">
-            <span className="t-label">{practice.tShape.breadthLabel}</span>
-            <ul className="t-chips">
-              {practice.tShape.breadth.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+      <div className="shell">
+        <div className="t-canvas reveal" aria-label="T-shaped professional profile">
+          <div className="t-canvas-head">
+            <h3>T-shaped professional</h3>
+            <p>
+              Broad IT fluency across infrastructure, networking, security, software, and AI — with deep
+              ownership where closed networks and air-gapped systems live.
+            </p>
           </div>
-          <div className="t-stem">
-            <span className="t-label">{practice.tShape.depthLabel}</span>
-            <p>{practice.tShape.depth}</p>
+
+          <div className="t-shape">
+            <div className="t-bar">
+              <span className="t-label">{practice.tShape.breadthLabel}</span>
+              <ul className="t-chips">
+                {practice.tShape.breadth.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="t-joint" aria-hidden="true" />
+
+            <div className="t-stem">
+              <span className="t-label">{practice.tShape.depthLabel}</span>
+              <p className="t-stem-title">{practice.tShape.depthTitle}</p>
+              <ul className="t-depth-list">
+                {practice.tShape.depth.map((item) => (
+                  <li key={item.title}>
+                    <strong>{item.title}</strong>
+                    <span>{item.body}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

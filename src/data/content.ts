@@ -7,21 +7,22 @@ export const profile = {
     github: 'https://github.com/amit0604',
     linkedin: 'https://www.linkedin.com/in/amit-meir-shoval-b78089451/',
   },
+  availability: 'Open to infrastructure and air-gap conversations',
 }
 
-/** Hero skills card */
+/** Signature skills for the hero — full inventory lives in Practice */
 export const skillGroups = [
   {
-    label: 'Infrastructure',
-    items: 'Linux · Docker · Virtualization · Air-gapped systems',
+    label: 'Focus',
+    items: 'Air-gapped systems · On-prem AI',
   },
   {
-    label: 'Networking & Security',
-    items: 'Strong Cisco · Strong Juniper · Strong HPE · Experience Check Point',
+    label: 'Network',
+    items: 'Cisco · Juniper · HPE · Check Point',
   },
   {
-    label: 'DevOps & AI',
-    items: 'GitHub Actions · On-prem AI · RAG · MCP · Scripting and automations',
+    label: 'Craft',
+    items: 'Linux · Docker · Leadership',
   },
 ] as const
 
@@ -66,8 +67,25 @@ export const practice = {
   ],
   tShape: {
     depthLabel: 'Depth',
-    depth:
-      'Air-gapped critical systems · Secure network architecture · On-prem AI infrastructure · Hands-on DevOps leadership',
+    depthTitle: 'Where I go deep',
+    depth: [
+      {
+        title: 'Air-gapped critical systems',
+        body: 'Design, deploy, and operate infrastructure that must stay up with no public internet dependency.',
+      },
+      {
+        title: 'Secure network architecture',
+        body: 'Trust boundaries, segmentation, and vendor-strong networking across Cisco, Juniper, and HPE.',
+      },
+      {
+        title: 'On-prem AI infrastructure',
+        body: 'Local LLMs, RAG, and MCP patterns that keep data and inference inside the perimeter.',
+      },
+      {
+        title: 'Hands-on DevOps leadership',
+        body: 'Lead the team while still owning diagrams, pipelines, runbooks, and the last mile of delivery.',
+      },
+    ],
     breadthLabel: 'Breadth',
     breadth: [
       'Linux administration',
@@ -104,38 +122,12 @@ export const practice = {
   },
 }
 
-export const processSteps = [
-  {
-    num: '01',
-    title: 'Observe',
-    body: 'Find the real constraint before the first screen or pipeline.',
-  },
-  {
-    num: '02',
-    title: 'Design',
-    body: 'Map networks, trust boundaries, and failure modes that survive offline.',
-  },
-  {
-    num: '03',
-    title: 'Harden',
-    body: 'Identity, least privilege, observability, and recovery without the internet.',
-  },
-  {
-    num: '04',
-    title: 'Ship',
-    body: 'Containers, automation, and runbooks a team can operate under pressure.',
-  },
-  {
-    num: '05',
-    title: 'Operate',
-    body: 'Stay hands-on. Measure, train, and make the boring path the default.',
-  },
-]
-
 export const projects = [
   {
     id: 'monicomm',
     name: 'Monicomm',
+    problem: 'Technicians on closed networks needed live visibility and AI help without internet.',
+    outcome: 'Local SNMP/syslog/flow collectors plus cited RAG chat — runtime stays fully offline.',
     summary:
       'AI network monitoring for air-gapped networks. Collects SNMP, syslog, flow, and packet data, then gives technicians local AI tools — no internet required at runtime.',
     stack: ['Python', 'TypeScript', 'React', 'PostgreSQL', 'Docker', 'LLM / RAG', 'MCP'],
@@ -144,6 +136,8 @@ export const projects = [
   {
     id: 'taskflow',
     name: 'Taskflow',
+    problem: 'Ops work on restricted networks cannot lean on SaaS boards or cloud trackers.',
+    outcome: 'A local-first task system with clear ownership, escalation, and audit-friendly history.',
     summary:
       'Task and ops workflows for closed networks. Built for teams that cannot lean on SaaS, with clear ownership and audit-friendly history.',
     stack: ['TypeScript', 'React', 'Node', 'PostgreSQL', 'Docker'],
@@ -152,6 +146,8 @@ export const projects = [
   {
     id: 'expenser',
     name: 'Expenser',
+    problem: 'A shared household needed a private answer to “where do we stand?” without float money bugs.',
+    outcome: 'One import pipeline, integer minor units, and a home-server deploy behind Cloudflare Tunnel.',
     summary:
       'A private finance cockpit for a shared household. One import pipeline, integer money math, and a home-server deploy behind Cloudflare Tunnel.',
     stack: ['Rust', 'Axum', 'PostgreSQL', 'React', 'Vite', 'Docker'],
@@ -160,6 +156,8 @@ export const projects = [
   {
     id: 'punched',
     name: 'PUNCHED',
+    problem: 'Shift coverage and attendance still lived in spreadsheets under pressure.',
+    outcome: 'Fast punch-in/out flows with clean presence history ops teams can trust.',
     summary:
       'Attendance and shift-punch for teams where clocks and coverage still matter — fast flows, clean records, no spreadsheet chaos.',
     stack: ['TypeScript', 'React', 'PostgreSQL', 'Docker'],
@@ -192,3 +190,98 @@ export const education = [
     period: '2016 – 2022',
   },
 ]
+
+/** Personal Business Model Canvas — nine blocks, no workplace names */
+export const personalCanvas = {
+  title: 'Personal canvas',
+  lede: 'How I create value as a person — who I serve, what I bring, and what I refuse to trade away.',
+  blocks: [
+    {
+      id: 'partners',
+      label: 'Who helps me',
+      items: [
+        'A small circle of trusted friends',
+        'Mostly independent end-to-end ownership',
+        'Peers who pressure-test hard ideas',
+      ],
+    },
+    {
+      id: 'activities',
+      label: 'What I do',
+      items: [
+        'Lead Infra & DevOps on air-gapped systems',
+        'Design, harden, and operate closed networks',
+        'Build Monicomm, Taskflow, Expenser, PUNCHED',
+        'Stand up local LLMs, RAG, and MCP offline',
+      ],
+    },
+    {
+      id: 'value',
+      label: 'How I help',
+      items: [
+        'Make “no internet” into platforms people trust',
+        'Offline monitoring & AI assistance (Monicomm)',
+        'Ops and attendance without SaaS lock-in',
+        'Private self-hosted tools when cloud is wrong',
+      ],
+    },
+    {
+      id: 'resources',
+      label: 'Who I am & what I have',
+      items: [
+        'Infra & DevOps Team Lead — air-gapped focus',
+        'On-prem AI: local LLMs, RAG, MCP',
+        'Cisco · Juniper · HPE · Check Point · Linux · Docker',
+        'Security by design. Privacy by default.',
+      ],
+    },
+    {
+      id: 'relationships',
+      label: 'How I interact',
+      items: [
+        'Show up as a friend — not a ticket queue',
+        'Do what it takes to keep clients happy',
+        'Stay honest when reality changes the plan',
+      ],
+    },
+    {
+      id: 'channels',
+      label: 'How I deliver',
+      items: [
+        'Embedded leadership: design through ops',
+        'Hands-on builds on closed networks',
+        'Open work on GitHub',
+        'Training, mentoring, full handoff',
+      ],
+    },
+    {
+      id: 'segments',
+      label: 'Who I help',
+      items: [
+        'Infra & DevOps leads on closed networks',
+        'Technicians who need live visibility offline',
+        'Ops roles that cannot lean on SaaS',
+        'People who want private self-hosted tools',
+      ],
+    },
+    {
+      id: 'costs',
+      label: 'What I give',
+      items: [
+        'Time, focus, and ownership stress',
+        'Continuous learning investment',
+        'Non-negotiables: ethics, people, environment',
+      ],
+    },
+    {
+      id: 'revenue',
+      label: 'What I get',
+      items: [
+        'Joy, ownership, and real impact',
+        'Learning that compounds',
+        'Calm systems that keep running',
+        'Recognition when the work earns it',
+      ],
+    },
+  ],
+} as const
