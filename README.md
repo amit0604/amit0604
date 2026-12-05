@@ -29,7 +29,7 @@ I design, deploy and run **secure, air-gapped critical systems**, covering netwo
 - 🤖 **Focus:** on-prem AI infrastructure, with local LLMs, RAG and MCP running with no internet connection
 - 🛰️ **Building:** AI-assisted platforms for network monitoring, closed networks, task management and more
 - 📺 **Hobbies:** I am a BJJ brown belt🥋 who likes to surf🏄‍♂️, Paint🎨 and travel🧳
-- 🙏 **Believes in:** Always learn, progress and order. Security by design, privacy by default, and boring infrastructure that's easy to run
+- 🙏 **Believes in:** Security by design, privacy by default
 
 ## 💼 Experience
 
