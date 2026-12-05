@@ -13,7 +13,7 @@ export const profile = {
 /** Signature skills for the hero — full inventory lives in Practice */
 export const skillGroups = [
   {
-    label: 'Focus',
+    label: 'Speciality',
     items: 'Air-gapped systems · On-prem AI',
   },
   {
