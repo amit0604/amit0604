@@ -82,7 +82,11 @@ export function Work() {
             An infinite loop of selected projects. Hover or focus to pause — click to open.
           </p>
         </div>
-        <button type="button" className="text-btn" onClick={() => setPaused((value) => !value)}>
+        <button
+          type="button"
+          className="text-btn work-toggle"
+          onClick={() => setPaused((value) => !value)}
+        >
           {paused ? 'Play' : 'Pause'}
         </button>
       </div>

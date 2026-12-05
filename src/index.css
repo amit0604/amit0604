@@ -441,6 +441,21 @@ a {
   margin-bottom: 1.5rem;
 }
 
+.work-toggle {
+  position: relative;
+  z-index: 2;
+  background: var(--bg-raised);
+  color: var(--text);
+  border-color: color-mix(in oklab, var(--beige) 35%, var(--line));
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--bg) 70%, transparent);
+}
+
+.work-toggle:hover {
+  background: var(--bg);
+  color: var(--text);
+  border-color: color-mix(in oklab, var(--beige) 55%, var(--line));
+}
+
 .work-rail {
   width: 100%;
   overflow: hidden;
